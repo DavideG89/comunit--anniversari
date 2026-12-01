@@ -159,14 +159,16 @@ export function Dashboard({ adminName }: { adminName: string }) {
         <a className="sidebar-link" href="/index.html"><CalendarDays size={17} strokeWidth={1.8} /> Calendario pubblico</a>
         <div className="sidebar-bottom">
           <div className="admin-profile"><span className="profile-avatar">{initials(adminName || "Admin")}</span><span><strong>{adminName || "Amministratore"}</strong><small>Accesso amministratore</small></span></div>
-          <button className="logout-button" onClick={logout}><LogOut size={16} /> Esci dall’area</button>
         </div>
       </aside>
 
       <section className="dashboard-main" id="nominativi">
         <header className="dashboard-topbar">
           <div className="breadcrumb">Area riservata <span>/</span> Nominativi</div>
-          <a className="public-link" href="/index.html"><CalendarDays size={16} /> Apri calendario</a>
+          <div className="dashboard-topbar-actions">
+            <a className="public-link" href="/index.html"><CalendarDays size={16} /> Apri calendario</a>
+            <button type="button" className="logout-button" onClick={logout}><LogOut size={16} /> Esci dall’area</button>
+          </div>
         </header>
 
         <div className="dashboard-content">
