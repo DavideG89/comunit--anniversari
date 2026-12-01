@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Ricorrenze - Parrocchia Sacra Famiglia</title>
+  <link rel="icon" type="image/jpeg" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20page%2035%20_1-y8cjVRnsgCsWz1k6K8Muzu4XdY0tIW.jpg" />
+  <link rel="apple-touch-icon" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20page%2035%20_1-y8cjVRnsgCsWz1k6K8Muzu4XdY0tIW.jpg" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --birth-bg: #dbeafe; --birth-tx: #1e40af;
+      --name-bg: #fef3c7; --name-tx: #92400e;
+      --wed-bg: #fce7f3; --wed-tx: #9d174d;
+      --vows-bg: #ede9fe; --vows-tx: #5b21b6;
+      --death-bg: #f3f4f6; --death-tx: #374151;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 30px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      object-fit: contain;
+      padding: 3px;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .brand-copy { min-width: 0; }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.88;
+    }
+    .tabs {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 3px;
+      margin-top: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 8px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .date-nav-btn {
+      background: #eff6ff;
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .date-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+    input[type="date"] {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafc;
+      font-family: inherit;
+    }
+    .today-pill {
+      margin-top: 5px;
+      background: none;
+      border: none;
+      color: var(--primary-light);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 38px 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      background: var(--card);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary-light);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e2e8f0;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+      display: none;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .person-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-birth { background: var(--birth-bg); color: var(--birth-tx); }
+    .badge-name { background: var(--name-bg); color: var(--name-tx); }
+    .badge-wed { background: var(--wed-bg); color: var(--wed-tx); }
+    .badge-vows { background: var(--vows-bg); color: var(--vows-tx); }
+    .badge-death { background: var(--death-bg); color: var(--death-tx); }
+    .card-detail {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .years-tag {
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .event-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+    .event-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 0 0 10px 2px;
+      letter-spacing: 0.4px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="brand-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Image%20page%2035%20_1-y8cjVRnsgCsWz1k6K8Muzu4XdY0tIW.jpg" alt="Logo della Comunità Neocatecumenale della Sacra Famiglia" />
+    <div class="brand-copy">
+      <h1>Parrocchia Sacra Famiglia</h1>
+      <p>Prima Comunità · Matrimonio Spirituale</p>
+    </div>
+  </div>
+  <a href="/dashboard" style="display:flex;width:max-content;margin:12px 0 0 auto;padding:8px 11px;border:1px solid rgba(255,255,255,.32);border-radius:8px;color:#fff;font-size:12px;font-weight:600;text-decoration:none">Area riservata</a>
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-today" onclick="switchTab('today')">📅 Ricorrenze Data</button>
+    <button class="tab-btn" id="tab-search" onclick="switchTab('search')">🔍 Cerca Nominativo</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="view-today">
+    <div class="date-bar">
+      <button class="date-nav-btn" onclick="changeDay(-1)" aria-label="Giorno precedente">◀</button>
+      <div class="date-center">
+        <input type="date" id="date-picker" onchange="renderByDate()" />
+        <button class="today-pill" onclick="setToday()">Torna a Oggi</button>
+      </div>
+      <button class="date-nav-btn" onclick="changeDay(1)" aria-label="Giorno successivo">▶</button>
+    </div>
+    <div class="section-title" id="date-summary">Ricorrenze del giorno</div>
+    <div id="today-list"></div>
+  </div>
+
+  <div id="view-search" class="hidden">
+    <div class="search-box">
+      <input type="text" id="search-input" class="search-input" placeholder="Scrivi cognome o nome (es. Agnetta, Russo...)" oninput="renderBySearch()" />
+      <button class="clear-btn" id="clear-btn" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="section-title" id="search-summary">Tutti i nominativi</div>
+    <div id="search-list"></div>
+  </div>
+</div>
+
+<script>
+let DATA = [
+  { name: "P. Loreto Tubolino", death: "10/04/2004" },
+  { name: "P. Giuseppe Patti", birth: "05/10/1936", nameDay: "19/03", vows: "10/07/1966" },
+  { name: "Fr. Domenico Agnetta", birth: "03/09/1946", nameDay: "08/08", vows: "17/07/1971" },
+  { name: "Coppola Salvatore", birth: "15/11/1941", nameDay: "06/08" },
+  { name: "Coppola Mucaria Maria Anna", birth: "18/02/1953", nameDay: "08/09" },
+  { name: "Agnetta Ignazio", birth: "20/11/1906", nameDay: "31/07", death: "31/12/2000" },
+  { name: "Agnetta Alfano Carmela", birth: "26/11/1914", nameDay: "16/07", death: "06/12/2017" },
+  { name: "Agnetta Salvatore", birth: "22/10/1944", nameDay: "06/08" },
+  { name: "Agnetta Messineo Maria", birth: "29/08/1944", nameDay: "08/09" },
+  { name: "Agnetta Francesco Paolo", birth: "18/04/1952", nameDay: "02/04" },
+  { name: "Agnetta Sanfilippo Adriana", birth: "09/11/1956", nameDay: "08/07" },
+  { name: "Alfonso Franco", birth: "06/06/1939", nameDay: "04/10", death: "07/07/2026" },
+  { name: "Alfonso Agnetta Giusy", birth: "16/07/1937", nameDay: "19/03" },
+  { name: "Aliotta Antonio", birth: "13/03/1942", nameDay: "13/06", death: "29/07/2023" },
+  { name: "Aliotta Mussuto Teresa", birth: "17/10/1945", nameDay: "01/10" },
+  { name: "Amoroso Antonietta", birth: "01/11/1944", nameDay: "13/06" },
+  { name: "Aronadio Rosaria", birth: "28/09/1931", nameDay: "07/10", death: "28/04/2016" },
+  { name: "Barone Franco", birth: "19/09/1929", nameDay: "04/10" },
+  { name: "Barone Cutrona Anna", birth: "02/03/1941", nameDay: "26/07" },
+  { name: "Bellanca Aldo", birth: "01/09/1954", nameDay: "10/01" },
+  { name: "Bellanca Buccheri Anna", birth: "28/05/1957", nameDay: "26/07" },
+  { name: "Bellone Pippo", birth: "04/04/1954", nameDay: "19/03" },
+  { name: "Bellone Corsale Enza", birth: "09/07/1959", nameDay: "05/04" },
+  { name: "Campanella Davide", birth: "09/06/1969", nameDay: "29/12" },
+  { name: "Cavarretta Ettore", birth: "30/07/1950", nameDay: "20/06", death: "12/01/2025" },
+  { name: "Cavarretta Giuffrida Ester", birth: "29/11/1948", nameDay: "24/05", death: "12/11/2009" },
+  { name: "Corrao Antonio", birth: "09/02/1948", nameDay: "17/01" },
+  { name: "Cosentino Italo", birth: "08/02/1938", nameDay: "19/08", death: "20/12/2022" },
+  { name: "Cosentino Europeo Carmen", birth: "29/11/1948", nameDay: "16/07", death: "12/12/2020" },
+  { name: "Costantino Antonietta", birth: "02/02/1928", nameDay: "17/01", death: "28/12/2023" },
+  { name: "Di Gangi Bartolo", birth: "11/12/1939", nameDay: "24/08" },
+  { name: "Di Ganci Troia Maria Pia", birth: "02/01/1943", nameDay: "19/01" },
+  { name: "Di Paola Antonio", birth: "25/01/1951", nameDay: "13/06" },
+  { name: "Di Paola Spedale Lucrezia", birth: "22/03/1949", nameDay: "23/11" },
+  { name: "Di Paola Gianni", birth: "10/02/1955", nameDay: "24/06" },
+  { name: "Di Paola Pasquale", birth: "18/04/1940", nameDay: "17/05", death: "24/10/2021" },
+  { name: "Di Paola Trapani Lucrezia", birth: "25/03/1951", nameDay: "23/11" },
+  { name: "Di Salvo Antonino", birth: "24/09/1942", nameDay: "13/06", death: "01/09/2016" },
+  { name: "Di Salvo Pitarresi Angela", birth: "03/07/1942", nameDay: "02/10" },
+  { name: "Fontana Girolamo", nameDay: "30/09", death: "25/01/1998" },
+  { name: "Fontana Cintura Rosa", birth: "03/10/1933", nameDay: "23/08", death: "24/07/2021" },
+  { name: "Gagliano Egidio", nameDay: "01/09", death: "30/04/2024" },
+  { name: "Gagliano Crisafulli Luigia", birth: "03/10/1938", nameDay: "15/03", death: "28/10/1993" },
+  { name: "Giannotta Pietro", birth: "01/01/1949", nameDay: "29/06" },
+  { name: "Gianvecchio Liborio", birth: "16/02/1960", nameDay: "19/04" },
+  { name: "Giordano Antonio", birth: "25/05/1937", nameDay: "13/06", death: "28/06/2019" },
+  { name: "Giordano Ruvolo Rosalia", birth: "21/03/1942", nameDay: "04/09" },
+  { name: "Giuliano Bruno", birth: "12/04/1953", nameDay: "06/10" },
+  { name: "Giuliano Castaldo Anna", birth: "13/04/1955", nameDay: "26/07" },
+  { name: "Imbraguglio Rosa", birth: "27/11/1937", nameDay: "23/08" },
+  { name: "Lala Taormina Rosanna", birth: "04/09/1954", nameDay: "23/08" },
+  { name: "Lamia Salvatore", birth: "28/11/1940", nameDay: "06/08" },
+  { name: "Lamia Vitale Rosi", birth: "10/01/1949", nameDay: "23/08" },
+  { name: "La Rocca Gerry", birth: "14/07/1953", nameDay: "18/06" },
+  { name: "La Rocca Bellone Lucia", birth: "14/12/1956", nameDay: "13/12" },
+  { name: "La Terra Piero", birth: "25/01/1955", nameDay: "29/06" },
+  { name: "La Terra Badalamenti Lidia", birth: "25/03/1957", nameDay: "03/08" },
+  { name: "Lucido Pippo", birth: "03/08/1944", nameDay: "19/03" },
+  { name: "Lucido Cutrona Nella", birth: "27/12/1947", nameDay: "20/01" },
+  { name: "Mancuso Luigi", birth: "28/06/1945", nameDay: "21/06", death: "26/04/2023" },
+  { name: "Mancuso La Rocca Mimma", birth: "22/12/1952", nameDay: "06/05" },
+  { name: "Marletta Antonio", birth: "19/07/1952", nameDay: "13/06" },
+  { name: "Marletta Cimò Rosangela", birth: "11/06/1958", nameDay: "15/07" },
+  { name: "Mazzola Giacomo", birth: "21/06/1944", nameDay: "25/07", death: "30/04/2018" },
+  { name: "Mazzola Saporito Dina", birth: "20/05/1945", nameDay: "20/08" },
+  { name: "Monopoli Salvatore", birth: "21/11/1950", nameDay: "06/08" },
+  { name: "Monopoli Di Paola Dora", birth: "28/11/1947", nameDay: "06/02" },
+  { name: "Morfino Salvatore", birth: "04/07/1946", nameDay: "06/08", death: "24/12/2019" },
+  { name: "Morfino Rosalia", nameDay: "04/09", death: "30/11/2005" },
+  { name: "Morfino Matranga Agata", birth: "10/08/1958", nameDay: "05/02" },
+  { name: "Mulé Stefano", birth: "16/10/1930", nameDay: "26/10", death: "18/03/2019" },
+  { name: "Mulè Camilla", birth: "20/03/1935", nameDay: "14/07" },
+  { name: "Mussuto Caterina", birth: "02/10/1948", nameDay: "29/04" },
+  { name: "Napoli Anna Maria", nameDay: "26/07", death: "20/05/2015" },
+  { name: "Panzeca Giovanni", nameDay: "24/06", death: "28/05/2006" },
+  { name: "Panzeca Giovanna", birth: "06/09/1946", nameDay: "24/06" },
+  { name: "Patricolo Antonio", birth: "10/03/1938", nameDay: "17/01", death: "10/12/2025" },
+  { name: "Patricolo Gaipa Luisa", birth: "02/05/1942", nameDay: "15/03", death: "29/07/2025" },
+  { name: "Pennacchio Pina", birth: "14/06/1943", nameDay: "19/03" },
+  { name: "Ponente Paolo", birth: "17/10/1955", nameDay: "02/04" },
+  { name: "Ponente Cesarj Rossana", birth: "19/07/1961", nameDay: "12/05" },
+  { name: "Ricotta Giuseppe", birth: "13/10/1940", nameDay: "19/03", death: "21/01/2019" },
+  { name: "Ricotta Francesca Paola", birth: "26/10/1946", nameDay: "02/04" },
+  { name: "Roccaro Aldo", birth: "07/12/1947", nameDay: "10/01", death: "17/08/1998" },
+  { name: "Roccaro Zagra Michela", birth: "07/12/1949", nameDay: "29/09" },
+  { name: "Rubino Giuseppe", birth: "22/12/1952", nameDay: "19/03" },
+  { name: "Russo Renzo", birth: "29/01/1940", nameDay: "05/04", death: "06/07/2022" },
+  { name: "Russo Agnetta Angela", birth: "03/05/1939", nameDay: "02/10" },
+  { name: "Saporito Baiamonte Rosaria", birth: "15/04/1926", nameDay: "07/10", death: "14/01/2024" },
+  { name: "Scarnò Gaetano", birth: "20/04/1959", nameDay: "07/08" },
+  { name: "Scarnò Cesarj Loredana", birth: "14/05/1963", nameDay: "10/12" },
+  { name: "Spanò Cataldo", birth: "05/03/1933", nameDay: "10/05", death: "16/11/2020" },
+  { name: "Spanò Carimi Rita", birth: "09/11/1937", death: "08/06/2004" },
+  { name: "Spica Cosimo", birth: "13/11/1949", nameDay: "26/09", death: "10/01/2021" },
+  { name: "Spica Vicari Giusy", birth: "24/03/1954", nameDay: "19/03" },
+  { name: "Vassallo Cuti Rosa", birth: "02/09/1944", nameDay: "23/08", death: "05/09/2026" },
+  { name: "Ventura Luigi", birth: "02/08/1953", nameDay: "21/06", death: "09/10/2015" },
+  { name: "Ventura Buccheri Antonella", birth: "04/08/1955", nameDay: "17/01" },
+  { name: "Vitrano Franco", birth: "09/10/1946", nameDay: "04/10" },
+  { name: "Vitrano La Scala Rossella", birth: "22/03/1958", nameDay: "23/08" },
+  { name: "Zagra Salvatore", nameDay: "03/08", death: "01/02/2002" },
+  { name: "Zagra Catalano Antonia", birth: "26/11/1926", nameDay: "17/01", death: "31/05/2019" },
+  { name: "Manzone P. Alessandro", birth: "01/01/1950", nameDay: "26/08", vows: "13/03/1976", death: "20/12/2020" },
+  { name: "Banda Don Paul", birth: "03/08/1971", vows: "13/05/2001" },
+  { name: "Coppola Salvatore e Maria", wedding: "30/09/1978" },
+  { name: "Agnetta Salvatore e Mariella", wedding: "09/10/1968" },
+  { name: "Agnetta Franco e Adriana", wedding: "18/06/1977" },
+  { name: "Alfonso Franco e Giusy", wedding: "06/06/1968" },
+  { name: "Aliotta Antonio e Teresa", wedding: "14/06/1972" },
+  { name: "Barone Franco e Anna", wedding: "03/09/1960" },
+  { name: "Bellanca Aldo e Anna", wedding: "31/05/1978" },
+  { name: "Bellone Pippo e Enza", wedding: "04/04/1979" },
+  { name: "Cosentino Italo e Carmen", wedding: "13/06/1967" },
+  { name: "Di Paola Antonio e Lucrezia", wedding: "19/10/1977" },
+  { name: "Di Paola Gianni e Anna", wedding: "01/12/1979" },
+  { name: "Di Paola Pasquale e Lucrezia", wedding: "01/07/1976" },
+  { name: "Giannotta Pietro e Dina", wedding: "07/04/1983" },
+  { name: "Giuliano Bruno e Anna Maria", wedding: "08/07/1982" },
+  { name: "Lamia Salvatore e Rosy", wedding: "15/06/1976" },
+  { name: "La Rocca Gerry e Lucia", wedding: "11/10/1980" },
+  { name: "La Terra Piero e Lidia", wedding: "02/07/1980" },
+  { name: "Lucido Pippo e Nella", wedding: "12/12/1972" },
+  { name: "Mancuso Luigi e Mimma", wedding: "22/01/1972" },
+  { name: "Marletta Antonio e Rosangela", wedding: "21/06/1983" },
+  { name: "Monopoli Salvatore e Dora", wedding: "25/09/1976" },
+  { name: "Lifschitz Angela", death: "03/05/2021" },
+  { name: "Voltaggio Franco", birth: "10/01/1929", death: "30/04/2007" },
+  { name: "Rossi Enrico", death: "15/09/2022" },
+  { name: "Del Prete Diotallevi Gabriella", birth: "24/05/1946", death: "10/04/2024" },
+  { name: "Lifschitz Daniele", death: "19/11/2024" }
+];
+
+const TYPE_META = {
+  birth: { label: "Compleanno", cls: "badge-birth", icon: "🎂" },
+  nameDay: { label: "Onomastico", cls: "badge-name", icon: "✨" },
+  wedding: { label: "Ann. Nozze", cls: "badge-wed", icon: "💍" },
+  vows: { label: "Ann. Voti Relig.", cls: "badge-vows", icon: "✝️" },
+  death: { label: "Salita al Padre", cls: "badge-death", icon: "🕊️" }
+};
+
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+function setToday() {
+  const now = new Date();
+  const iso = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  document.getElementById("date-picker").value = iso;
+  renderByDate();
+}
+
+function changeDay(delta) {
+  const picker = document.getElementById("date-picker");
+  const parts = picker.value.split("-");
+  const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+  d.setDate(d.getDate() + delta);
+  picker.value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  renderByDate();
+}
+
+function switchTab(tab) {
+  document.getElementById("tab-today").classList.toggle("active", tab === "today");
+  document.getElementById("tab-search").classList.toggle("active", tab === "search");
+  document.getElementById("view-today").classList.toggle("hidden", tab !== "today");
+  document.getElementById("view-search").classList.toggle("hidden", tab !== "search");
+  if (tab === "search") {
+    renderBySearch();
+  }
+}
+
+function renderByDate() {
+  const val = document.getElementById("date-picker").value;
+  if (!val) return;
+  const [yStr, mStr, dStr] = val.split("-");
+  const selYear = parseInt(yStr, 10);
+  const ddmm = dStr + "/" + mStr;
+
+  const matches = [];
+  DATA.forEach(p => {
+    ["birth", "nameDay", "wedding", "vows", "death"].forEach(type => {
+      if (p[type] && p[type].startsWith(ddmm)) {
+        const parts = p[type].split("/");
+        const origYear = parts.length === 3 ? parseInt(parts[2], 10) : null;
+        const diff = origYear ? (selYear - origYear) : null;
+        matches.push({
+          name: p.name,
+          type,
+          fullDate: p[type],
+          diff,
+          isDeceased: !!p.death && type !== "death"
+        });
+      }
+    });
+  });
+
+  const summary = document.getElementById("date-summary");
+  summary.textContent = `Ricorrenze del ${ddmm}/${selYear} (${matches.length})`;
+
+  const list = document.getElementById("today-list");
+  if (matches.length === 0) {
+    list.innerHTML = `<div class="empty-state">Nessuna ricorrenza registrata per il <strong>${ddmm}</strong>.</div>`;
+    return;
+  }
+
+  list.innerHTML = matches.map(m => {
+    const meta = TYPE_META[m.type];
+    let yearsBadge = "";
+    if (m.diff !== null && m.diff >= 0) {
+      if (m.type === "birth" && m.isDeceased) {
+        yearsBadge = `<span class="years-tag">Nato/a ${m.diff} anni fa (in Cielo)</span>`;
+      } else {
+        yearsBadge = `<span class="years-tag">${m.diff} ${m.diff === 1 ? "anno" : "anni"}</span>`;
+      }
+    }
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="person-name">${escapeHtml(m.name)}</div>
+          <span class="badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+        </div>
+        <div class="card-detail">
+          <span>Data: <strong>${m.fullDate}</strong></span>
+          ${yearsBadge}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function clearSearch() {
+  const input = document.getElementById("search-input");
+  input.value = "";
+  renderBySearch();
+  input.focus();
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
+}
+
+function normalizeStr(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function renderBySearch() {
+  const raw = document.getElementById("search-input").value.trim();
+  document.getElementById("clear-btn").style.display = raw ? "block" : "none";
+  const q = normalizeStr(raw);
+  const currentYear = new Date().getFullYear();
+
+  const filtered = DATA.filter(p => normalizeStr(p.name).includes(q))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  document.getElementById("search-summary").textContent =
+    q ? `Risultati trovati: ${filtered.length}` : `Tutti i nominativi (${filtered.length})`;
+
+  const list = document.getElementById("search-list");
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state">Nessun nominativo trovato per "<strong>${escapeHtml(raw)}</strong>".</div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => {
+    const rows = [];
+    ["birth", "nameDay", "wedding", "vows", "death"].forEach(type => {
+      if (p[type]) {
+        const meta = TYPE_META[type];
+        const parts = p[type].split("/");
+        let extra = "";
+        if (parts.length === 3) {
+          const yrs = currentYear - parseInt(parts[2], 10);
+          if (yrs >= 0) extra = ` (${yrs} anni)`;
+        }
+        rows.push(`
+          <div class="event-row">
+            <span class="badge ${meta.cls}">${meta.icon} ${meta.label}</span>
+            <span><strong>${p[type]}</strong><span style="color:#64748b;font-size:12px">${extra}</span></span>
+          </div>
+        `);
+      }
+    });
+    return `
+      <div class="card">
+        <div class="person-name" style="margin-bottom:8px;">${escapeHtml(p.name)}</div>
+        ${rows.join("")}
+      </div>
+    `;
+  }).join("");
+}
+
+fetch("/api/public/people", { cache: "no-store" })
+  .then(response => response.ok ? response.json() : [])
+  .then(records => {
+    if (Array.isArray(records) && records.length) DATA = records;
+    setToday();
+  })
+  .catch(() => setToday());
+</script>
+</body>
+</html>
